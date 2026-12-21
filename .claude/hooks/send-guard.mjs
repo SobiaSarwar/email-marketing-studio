@@ -1,5 +1,10 @@
 // PreToolUse hook: blocks Resend calls that could reach the wrong people.
 // Exit 0 = allow. Exit 2 = block (the reason on stderr goes back to Claude).
+//
+// Who may receive practice mail is Mailroom's rule, not this file's:
+// every call is passed to `mailroom guard`, and its answer is used.
+// This file only keeps the tools that are never allowed here.
+import { spawnSync } from "node:child_process";
 
 const ALWAYS_BLOCK = [
   "send-broadcast",
@@ -7,7 +12,6 @@ const ALWAYS_BLOCK = [
   "send-inbox-draft",
   "send-new-inbox-email",
 ];
-const CHECK_ADDRESSES = ["send-email", "send-batch-emails"];
 
 function block(reason) {
   console.error(`Blocked by send-guard: ${reason}`);
@@ -25,34 +29,20 @@ try {
 }
 
 const name = String(call?.tool_name ?? "").replace(/^mcp__resend__/, "");
-const input = call?.tool_input ?? {};
-
 if (ALWAYS_BLOCK.includes(name)) {
   block(`${name} can reach whole lists of people. Not allowed in this studio.`);
 }
 
-if (CHECK_ADDRESSES.includes(name)) {
-  const myEmail = (process.env.MY_EMAIL ?? "").trim().toLowerCase();
-  // send-batch-emails takes a list of emails; send-email is a single one.
-  const emails = Array.isArray(input) ? input : Array.isArray(input.emails) ? input.emails : [input];
-
-  for (const email of emails) {
-    for (const field of ["to", "cc", "bcc"]) {
-      const value = email?.[field];
-      if (value == null) continue;
-      const list = Array.isArray(value) ? value : [value];
-      for (const item of list) {
-        // Accept "Name <a@b.com>" as well as "a@b.com".
-        const text = String(item);
-        const match = text.match(/<([^>]*)>/);
-        const address = (match ? match[1] : text).trim().toLowerCase();
-        const ok = address.endsWith("@resend.dev") || (myEmail !== "" && address === myEmail);
-        if (!ok) {
-          block(`${address || "(empty address)"} in "${field}" is not allowed. Only @resend.dev addresses and MY_EMAIL are allowed.`);
-        }
-      }
-    }
-  }
+// Mailroom decides who may receive practice mail.
+const result = spawnSync("mailroom", ["guard"], { input: raw, encoding: "utf8" });
+if (result.error) {
+  block("could not run mailroom guard (" + result.error.message + "). Install Mailroom v1.1.");
 }
-
+// Mailroom before v1.1 has no guard: it prints its usage and exits 0. Never trust that.
+if (result.stdout.includes("Usage:")) {
+  block("this Mailroom has no guard command. Install Mailroom v1.1.");
+}
+if (result.status !== 0) {
+  block(result.stderr.trim() || "mailroom guard said no.");
+}
 process.exit(0);

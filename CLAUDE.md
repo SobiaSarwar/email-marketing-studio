@@ -13,7 +13,9 @@ This studio is for planning and writing email campaigns for a small business.
 
 - Write in plain English. Keep sentences short and avoid jargon.
 - Never send email to real people. Drafts and test content only.
-- Sending through Resend is allowed only to Resend's test addresses (ending in `@resend.dev`) and to my own email address (the `MY_EMAIL` setting in `.claude/settings.local.json`). A guard will enforce this in the next step.
+- Practice sends go only to `@example.com` and `@resend.dev` addresses, and Mailroom's guard decides: `.claude/hooks/send-guard.mjs` passes every Resend call to `mailroom guard` and blocks it unless Mailroom says yes.
+- Every email saved under `campaigns/.../emails/` is checked by `mailroom check` the moment it is written. If Mailroom reports a problem, stop and ask me. Never go around the hook.
+- Fixed rules are checked by Mailroom. Claude handles the judgment.
 - Ask me before deleting anything.
 - Save every email draft in `campaigns/<campaign-name>/emails/`. The email rules only load for files in an `emails/` folder.
 
