@@ -1,40 +1,47 @@
 {
-  "folder": "campaigns/test-bad",
+  "folder": "campaigns/steep-club-launch",
   "findings": [
     {
-      "file": "campaigns/test-bad/emails/01-bad.md",
-      "line": 1,
+      "file": "campaigns/steep-club-launch/emails/03-how-a-box-works.md",
+      "line": 14,
       "severity": "high",
-      "problem": "Subject says \"Detox\". This is a banned health buzzword and implies a medical claim.",
-      "fix": "Use a plain subject with no health claim, e.g. \"Your first cup from The Steep Club\"."
+      "problem": "The steeping-note placeholder has different wording from the required one: \"steeping notes come with each tea, and how they are included\". emails.md requires the exact text `[Owner to confirm: steeping notes come with each tea.]` in every email. The same problem is in all three groups/*/emails/03-how-a-box-works.md files, line 14.",
+      "fix": "Replace the line with `[Owner to confirm: steeping notes come with each tea.]` in all four 03 files."
     },
     {
-      "file": "campaigns/test-bad/emails/01-bad.md",
+      "file": "campaigns/steep-club-launch/emails/03-how-a-box-works.md",
+      "line": 11,
+      "severity": "high",
+      "problem": "\"Wait the time on your card\" states as settled that a steeping card is in the box. Email 02 lists the card as `[Owner to confirm: steeping card or guide, if included]`, so it is unconfirmed. This breaks the rule on unconfirmed product facts. All three groups/*/emails/03 files have the same line (line 11).",
+      "fix": "Write \"Wait the time the steeping notes give\". Or wrap the card claim in an `[Owner to confirm: ...]` placeholder."
+    },
+    {
+      "file": "campaigns/steep-club-launch/emails/02-whats-in-your-box.md",
+      "line": 22,
+      "severity": "high",
+      "problem": "\"A box can be a gift.\" states gifting as settled. Gifting must be owner-confirmed, and the placeholder that follows only covers how gifting works, not whether it exists. The same line appears in all three groups/*/emails/02 files (line 22). Gift-buyers/02 says \"A box can be a gift for someone who enjoys a quiet cup\".",
+      "fix": "Fold the claim into the placeholder: `*Buying for someone else?* [Owner to confirm: whether the box can be a gift, and how gifting works.]`"
+    },
+    {
+      "file": "campaigns/steep-club-launch/emails/01-steep-club-is-here.md",
       "line": 2,
       "severity": "high",
-      "problem": "Preview uses pressure (\"Last chance\") and fake scarcity (\"Boxes are going fast\").",
-      "fix": "Replace with calm, honest text, e.g. \"A monthly tea box, made for your cozy corner.\""
+      "problem": "The preview says \"Now you can start your box.\" This states launch status as settled, but the body hedges it with `[Owner to confirm: that the Club is open today.]`. The three groups/*/01 files repeat the preview. They also use the subject \"The Steep Club is here\", which makes the same claim. This breaks the rule on unconfirmed product facts, because Subject and Preview sit outside any placeholder.",
+      "fix": "Reword the preview and subject so they do not claim the Club is open. For example, \"You joined the waitlist. Here's a first look at your box.\" Or add an owner-to-confirm note covering them."
     },
     {
-      "file": "campaigns/test-bad/emails/01-bad.md",
-      "line": 6,
-      "severity": "high",
-      "problem": "\"Last chance! Hurry, this offer ends tonight.\" uses banned pressure words. It also states an offer and deadline the owner has not confirmed.",
-      "fix": "Remove it. If an offer exists, write it as `[Owner to confirm: ...]` and keep the tone calm."
-    },
-    {
-      "file": "campaigns/test-bad/emails/01-bad.md",
+      "file": "campaigns/steep-club-launch/emails/03-how-a-box-works.md",
       "line": 8,
-      "severity": "high",
-      "problem": "\"They are the best tea you can buy.\" is a banned \"best\" claim.",
-      "fix": "Say something honest and small, e.g. \"Our small-batch loose-leaf teas are picked for a cozy cup.\""
+      "severity": "medium",
+      "problem": "\"A lot of people tell us they worry about getting tea 'wrong'\" is an unsourced claim about customer feedback. It is in all four 03 files. Nothing in brand/ backs it up, and it is the kind of unkeepable or invented claim the voice guide warns against.",
+      "fix": "Rewrite it as something we can stand behind, for example \"Worried about getting tea 'wrong'? There's no wrong way to start.\""
     },
     {
-      "file": "campaigns/test-bad/emails/01-bad.md",
-      "line": 12,
-      "severity": "medium",
-      "problem": "A second link (kettlebird.example/boxes) breaks the rule of exactly one main link.",
-      "fix": "Delete the \"see the boxes\" line and keep only [Join now](https://kettlebird.example/steep-club)."
+      "file": "campaigns/steep-club-launch/groups/gift-buyers/emails/04-small-batch-teas.md",
+      "line": 15,
+      "severity": "low",
+      "problem": "\"We won't tell you it's better than what you drink now\" does not fit gift buyers. They are choosing for someone else, and the intro line says so. Line 17 (\"If you're new to loose-leaf, don't worry\") has the same mismatch.",
+      "fix": "Use \"We won't tell you it's better than what they drink now.\" For line 17, speak about the recipient instead of the reader."
     }
   ]
 }

@@ -1,4 +1,4 @@
-Subject: The Steep Club is here
+Subject: Make room for a quiet cup
 Preview: You joined the waitlist. Now you can start your box.
 
 Hi {{first_name}},
